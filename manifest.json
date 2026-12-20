@@ -2,7 +2,7 @@
   "name": "FARTMAN - Thief Escape Edition",
   "short_name": "FARTMAN",
   "description": "Funny stealth & fart-escape arcade game by Ritesh Srivastava <EmmRitez>",
-  "start_url": "./fartman.html",
+  "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#0f172a",
