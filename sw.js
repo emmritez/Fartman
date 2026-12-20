@@ -1,7 +1,8 @@
 // FARTMAN PWA Service Worker
-const CACHE_NAME = 'fartman-v1';
+const CACHE_NAME = 'fartman-v2';
 const ASSETS = [
-  './fartman.html',
+  './',
+  './index.html',
   './manifest.json',
   './logo.svg',
   './icon-192.png',
@@ -10,7 +11,9 @@ const ASSETS = [
 ];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)));
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS))
+  );
   self.skipWaiting();
 });
 
@@ -24,5 +27,7 @@ self.addEventListener('activate', (event) => {
 });
 
 self.addEventListener('fetch', (event) => {
-  event.respondWith(caches.match(event.request).then((cached) => cached || fetch(event.request)));
+  event.respondWith(
+    caches.match(event.request).then((cached) => cached || fetch(event.request))
+  );
 });
